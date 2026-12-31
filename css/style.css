@@ -1,3 +1,4 @@
+
 /* =========================================
    CLOSER CRM — DESIGN SYSTEM
 ========================================= */
@@ -43,7 +44,9 @@
     --border: #e7e5ed;
 }
 
-/* RESET */
+/* =========================================
+   RESET
+========================================= */
 
 * {
     margin: 0;
@@ -64,7 +67,9 @@ body {
 }
 
 button,
-input {
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -81,7 +86,9 @@ a {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR
+========================================= */
 
 .sidebar {
     width: var(--sidebar-width);
@@ -199,14 +206,18 @@ a {
     background: var(--success);
 }
 
-/* CONTEÚDO */
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
 
 .main-wrapper {
     margin-left: var(--sidebar-width);
     min-height: 100vh;
 }
 
-/* TOPBAR */
+/* =========================================
+   TOPBAR
+========================================= */
 
 .topbar {
     height: 76px;
@@ -308,7 +319,9 @@ a {
     color: var(--text-secondary);
 }
 
-/* DASHBOARD */
+/* =========================================
+   DASHBOARD
+========================================= */
 
 .dashboard {
     max-width: 1600px;
@@ -342,7 +355,9 @@ a {
     line-height: 1.6;
 }
 
-/* BOTÕES */
+/* =========================================
+   BOTÕES GERAIS
+========================================= */
 
 .primary-button,
 .secondary-button {
@@ -374,7 +389,9 @@ a {
     border-color: var(--accent);
 }
 
-/* INDICADORES */
+/* =========================================
+   INDICADORES
+========================================= */
 
 .metrics-grid {
     display: grid;
@@ -426,7 +443,9 @@ a {
     font-size: 11px;
 }
 
-/* PAINÉIS */
+/* =========================================
+   PAINÉIS
+========================================= */
 
 .dashboard-grid {
     display: grid;
@@ -526,7 +545,9 @@ a {
     max-width: 260px;
 }
 
-/* TABELAS */
+/* =========================================
+   TABELAS
+========================================= */
 
 .table-container {
     width: 100%;
@@ -556,6 +577,15 @@ td {
     padding: 16px 14px;
     border-bottom: 1px solid var(--border);
     font-size: 12px;
+    color: var(--text-primary);
+}
+
+table tbody tr {
+    background: var(--bg-card);
+}
+
+table tbody tr:hover {
+    background: var(--bg-hover);
 }
 
 .table-empty {
@@ -564,7 +594,95 @@ td {
     padding: 35px;
 }
 
-/* MÓDULOS */
+/* =========================================
+   SELETORES DE STATUS, FILTROS E MENSAGENS
+========================================= */
+
+.lead-status-select,
+#filter-status,
+#filter-segmento,
+#filter-cidade,
+#filter-estado,
+#message-company,
+#message-style {
+    min-height: 42px;
+    padding: 10px 13px;
+
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    outline: none;
+
+    transition: all 0.2s ease;
+}
+
+.lead-status-select {
+    min-width: 125px;
+    width: auto;
+}
+
+#filter-status,
+#filter-segmento,
+#filter-cidade,
+#filter-estado {
+    width: 100%;
+}
+
+.lead-status-select option,
+#filter-status option,
+#filter-segmento option,
+#filter-cidade option,
+#filter-estado option,
+#message-company option,
+#message-style option {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.lead-status-select:hover,
+#filter-status:hover,
+#filter-segmento:hover,
+#filter-cidade:hover,
+#filter-estado:hover,
+#message-company:hover,
+#message-style:hover {
+    border-color: var(--accent);
+    background-color: var(--bg-hover);
+}
+
+.lead-status-select:focus,
+#filter-status:focus,
+#filter-segmento:focus,
+#filter-cidade:focus,
+#filter-estado:focus,
+#message-company:focus,
+#message-style:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.lead-status-select:disabled,
+#filter-status:disabled,
+#filter-segmento:disabled,
+#filter-cidade:disabled,
+#filter-estado:disabled,
+#message-company:disabled,
+#message-style:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* =========================================
+   MÓDULOS
+========================================= */
 
 .module-section {
     padding-top: 65px;
@@ -610,6 +728,10 @@ td {
     border-color: var(--accent);
 }
 
+/* =========================================
+   INTELIGÊNCIA COMERCIAL
+========================================= */
+
 .intelligence-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -627,7 +749,123 @@ td {
     color: var(--text-secondary);
 }
 
-/* CONFIGURAÇÕES */
+/* =========================================
+   MENSAGENS PERSONALIZADAS
+========================================= */
+
+.message-generator-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Botões de gerar e copiar */
+
+#generate-message-button,
+#copy-message-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+    padding: 9px 14px;
+
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#generate-message-button:hover,
+#copy-message-button:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent);
+}
+
+#generate-message-button:focus,
+#copy-message-button:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+#generate-message-button:disabled,
+#copy-message-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Campo de mensagem */
+
+#generated-message,
+.message-generator-panel textarea {
+    width: 100%;
+    min-height: 150px;
+
+    resize: vertical;
+    padding: 13px;
+
+    background: var(--bg-primary);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#generated-message::placeholder,
+.message-generator-panel textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+#generated-message:focus,
+.message-generator-panel textarea:focus {
+    border-color: var(--accent);
+}
+
+/* Feedback */
+
+#message-feedback {
+    color: var(--text-secondary);
+    font-size: 12px;
+    line-height: 1.5;
+    min-height: 18px;
+}
+
+/* =========================================
+   FORMULÁRIOS
+========================================= */
+
+input,
+select,
+textarea {
+    color: var(--text-primary);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* =========================================
+   CONFIGURAÇÕES
+========================================= */
 
 .setting-item {
     display: flex;
@@ -652,7 +890,9 @@ td {
     color: var(--text-secondary);
 }
 
-/* RODAPÉ */
+/* =========================================
+   RODAPÉ
+========================================= */
 
 .page-footer {
     display: flex;
@@ -665,7 +905,9 @@ td {
     font-size: 10px;
 }
 
-/* RESPONSIVIDADE */
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 1100px) {
     .metrics-grid {
@@ -748,6 +990,11 @@ td {
     .page-footer {
         flex-direction: column;
     }
+
+    #generate-message-button,
+    #copy-message-button {
+        width: 100%;
+    }
 }
 
 @media (max-width: 450px) {
@@ -761,5 +1008,167 @@ td {
 
     .notification-button {
         display: none;
+    }
+}
+
+/* =========================================
+   AÇÕES DOS LEADS
+========================================= */
+
+.lead-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lead-action-button {
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.lead-action-button:hover {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+}
+
+.lead-delete-button:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+.lead-action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   MODAL DE EDIÇÃO
+========================================= */
+
+.lead-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.lead-modal.active {
+    display: flex;
+}
+
+.lead-modal-content {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.lead-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.lead-modal-header h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.lead-modal-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.lead-modal-close {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 19px;
+}
+
+.lead-modal-close:hover {
+    border-color: var(--accent);
+}
+
+.lead-modal .form-grid {
+    margin-bottom: 22px;
+}
+
+.lead-modal .form-field input,
+.lead-modal .form-field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 12px;
+}
+
+.lead-modal .form-field input:focus,
+.lead-modal .form-field select:focus {
+    border-color: var(--accent);
+}
+
+.lead-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.lead-modal-feedback {
+    min-height: 18px;
+    margin-bottom: 15px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.lead-modal-feedback.error {
+    color: #ef4444;
+}
+
+/* =========================================
+   RESPONSIVIDADE DAS AÇÕES E MODAL
+========================================= */
+
+@media (max-width: 600px) {
+    .lead-modal-content {
+        padding: 20px;
+    }
+
+    .lead-modal .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lead-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .lead-modal-actions button {
+        width: 100%;
     }
 }

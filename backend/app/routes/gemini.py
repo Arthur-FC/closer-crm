@@ -1,5 +1,6 @@
 
 import logging
+from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -21,6 +22,12 @@ class MensagemRequest(BaseModel):
     cidade: str = Field(min_length=2, max_length=100)
     estado: str = Field(min_length=2, max_length=2)
     site: str | None = None
+
+    estilo: Literal[
+        "consultiva",
+        "direta",
+        "relacionamento"
+    ] = "consultiva"
 
 
 @router.post("/gerar-mensagem")

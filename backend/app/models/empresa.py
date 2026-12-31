@@ -68,6 +68,13 @@ class Empresa(Base):
         nullable=True,
     )
 
+    status: Mapped[str] = mapped_column(
+        String(30),
+        default="Novo",
+        server_default="Novo",
+        nullable=False,
+    )
+
     criado_em: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),

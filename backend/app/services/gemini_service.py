@@ -26,34 +26,74 @@ def gerar_mensagem(empresa: dict) -> str:
     cidade = empresa.get("cidade", "")
     estado = empresa.get("estado", "")
     site = empresa.get("site") or "Não informado"
+    estilo = empresa.get("estilo", "consultiva")
 
     dados_empresa = f"""
-    Nome: {nome}
-    Segmento: {segmento}
-    Cidade: {cidade}
-    Estado: {estado}
-    Site: {site}
-    """
+Nome: {nome}
+Segmento: {segmento}
+Cidade: {cidade}
+Estado: {estado}
+Site: {site}
+"""
 
-    instrucao = """
-    Você é um especialista em comunicação comercial B2B.
+    estilos = {
+        "consultiva": """
+Abordagem consultiva:
+- Demonstre interesse em compreender o contexto da empresa.
+- Utilize linguagem profissional e cordial.
+- Convide o contato para uma conversa sobre possíveis necessidades.
+""",
 
-    Crie uma mensagem inicial de prospecção comercial
-    personalizada para a empresa apresentada.
+        "direta": """
+Abordagem direta:
+- Seja objetivo e vá ao ponto.
+- Apresente a intenção de iniciar uma conversa comercial.
+- Termine com uma pergunta simples e clara.
+""",
 
-    Regras:
-    - Escreva em português brasileiro.
-    - Use tom profissional, natural e cordial.
-    - Seja breve: entre 2 e 4 frases.
-    - Não invente informações sobre a empresa.
-    - Não afirme conhecer produtos ou serviços
-      que não foram informados.
-    - Não prometa resultados.
-    - Não use linguagem agressiva de vendas.
-    - Termine com uma pergunta simples para iniciar
-      uma conversa.
-    - Retorne somente o texto da mensagem.
-    """
+        "relacionamento": """
+Abordagem de relacionamento:
+- Priorize a criação de uma conexão profissional.
+- Utilize linguagem próxima, natural e respeitosa.
+- Demonstre abertura para conhecer melhor a empresa.
+""",
+    }
+
+    instrucao = f"""
+Você é um especialista em prospecção comercial B2B.
+
+Sua tarefa é criar uma primeira mensagem de contato
+comercial personalizada para a empresa apresentada.
+
+ESTILO ESCOLHIDO:
+{estilos.get(estilo, estilos["consultiva"])}
+
+REGRAS OBRIGATÓRIAS:
+
+1. Escreva em português brasileiro.
+2. Produza entre 2 e 4 frases.
+3. Utilize somente as informações fornecidas.
+4. Nunca invente produtos, serviços, resultados,
+   dificuldades ou necessidades da empresa.
+5. Não diga que conhece, acompanha, pesquisou,
+   observou ou descobriu a empresa.
+6. Não utilize expressões como "soube que",
+   "vi que", "notei que" ou "percebi que".
+7. Não transforme o segmento em uma afirmação
+   sobre a atuação da empresa além do dado fornecido.
+8. Utilize cidade e segmento naturalmente quando disponíveis.
+9. Não prometa resultados comerciais.
+10. Não utilize linguagem agressiva de vendas.
+11. Termine com uma pergunta simples que incentive
+    o início de uma conversa.
+12. Não inclua título, explicações ou observações.
+
+A mensagem deve parecer escrita por um profissional
+que deseja iniciar um relacionamento comercial,
+e não por um robô.
+
+Retorne exclusivamente o texto da mensagem.
+"""
 
     try:
         resposta = cliente.models.generate_content(
@@ -61,7 +101,7 @@ def gerar_mensagem(empresa: dict) -> str:
             contents=dados_empresa,
             config=types.GenerateContentConfig(
                 system_instruction=instrucao,
-                temperature=0.7,
+                temperature=0.6,
                 max_output_tokens=300,
             ),
         )

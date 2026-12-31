@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -5,19 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#101014">
     <meta name="description" content="Closer CRM — Plataforma de inteligência comercial e gestão de leads.">
-
     <title>Closer CRM | Inteligência Comercial</title>
-
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-
     <div id="app">
 
         <!-- SIDEBAR -->
         <aside class="sidebar">
-
             <div class="sidebar-brand">
                 <div class="brand-icon">C</div>
                 <div>
@@ -27,7 +24,6 @@
             </div>
 
             <div class="sidebar-content">
-
                 <span class="sidebar-title">MENU PRINCIPAL</span>
 
                 <nav class="sidebar-nav">
@@ -65,14 +61,12 @@
                         Configurações
                     </a>
                 </div>
-
             </div>
 
             <div class="sidebar-footer">
                 <div class="sidebar-status"></div>
                 <span>Closer CRM v1.0</span>
             </div>
-
         </aside>
 
         <!-- CONTEÚDO PRINCIPAL -->
@@ -80,14 +74,12 @@
 
             <!-- TOPBAR -->
             <header class="topbar">
-
                 <div class="topbar-left">
                     <span class="breadcrumb">Workspace /</span>
                     <strong id="current-page">Visão geral</strong>
                 </div>
 
                 <div class="topbar-right">
-
                     <label class="search-box">
                         <span>⌕</span>
                         <input type="search" placeholder="Pesquisar no Closer...">
@@ -99,28 +91,23 @@
                         onclick="alternarTema()"
                         aria-label="Alternar tema"
                         title="Alternar tema"
-                    >
-                        ◐
-                    </button>
+                    >◐</button>
 
                     <button
                         type="button"
                         class="notification-button"
                         aria-label="Notificações"
-                    >
-                        ♧
-                    </button>
+                    >♧</button>
 
                     <div class="profile">
                         <div class="profile-avatar">A</div>
+
                         <div class="profile-info">
                             <strong>Administrador</strong>
                             <span>Workspace principal</span>
                         </div>
                     </div>
-
                 </div>
-
             </header>
 
             <!-- DASHBOARD -->
@@ -146,6 +133,7 @@
                             <span>Empresas captadas</span>
                             <span class="metric-icon">▦</span>
                         </div>
+
                         <strong class="metric-value" id="total-empresas">0</strong>
                         <span class="metric-description">Empresas cadastradas</span>
                     </article>
@@ -155,6 +143,7 @@
                             <span>Leads ativos</span>
                             <span class="metric-icon">♙</span>
                         </div>
+
                         <strong class="metric-value" id="total-leads">0</strong>
                         <span class="metric-description">Em acompanhamento</span>
                     </article>
@@ -164,8 +153,9 @@
                             <span>Oportunidades</span>
                             <span class="metric-icon">◈</span>
                         </div>
+
                         <strong class="metric-value" id="total-oportunidades">0</strong>
-                        <span class="metric-description">Oportunidades identificadas</span>
+                        <span class="metric-description">Interessados e em negociação</span>
                     </article>
 
                     <article class="metric-card">
@@ -173,73 +163,88 @@
                             <span>Convertidos</span>
                             <span class="metric-icon">✓</span>
                         </div>
+
                         <strong class="metric-value" id="total-convertidos">0</strong>
                         <span class="metric-description">Clientes conquistados</span>
                     </article>
 
                 </section>
 
-                <!-- ÁREA CENTRAL -->
+                <!-- PAINÉIS DO DASHBOARD -->
                 <section class="dashboard-grid">
 
+                    <!-- LEADS RECENTES -->
                     <article class="panel activity-panel">
-
                         <div class="panel-header">
                             <div>
-                                <h3>Atividade comercial</h3>
-                                <p>Acompanhe as movimentações recentes.</p>
+                                <h3>Leads recentes</h3>
+                                <p>Acompanhe os últimos registros da sua base.</p>
                             </div>
 
-                            <button type="button" class="secondary-button" data-section="relatorios">
-                                Ver relatórios
+                            <button
+                                type="button"
+                                class="secondary-button"
+                                data-section="leads"
+                            >
+                                Ver todos
                             </button>
                         </div>
 
-                        <div class="empty-state">
-                            <span class="empty-icon">◷</span>
-                            <strong>Nenhuma atividade registrada</strong>
-                            <p>As movimentações comerciais aparecerão aqui.</p>
+                        <div
+                            class="dashboard-recent-leads"
+                            id="dashboard-recent-leads"
+                        >
+                            <div class="empty-state">
+                                <span class="empty-icon">◷</span>
+                                <strong>Nenhum lead cadastrado</strong>
+                                <p>Os leads adicionados aparecerão aqui.</p>
+                            </div>
                         </div>
-
                     </article>
 
+                    <!-- FUNIL COMERCIAL -->
                     <article class="panel intelligence-panel">
-
                         <div class="panel-header">
                             <div>
-                                <h3>Inteligência comercial</h3>
-                                <p>Análises da sua operação.</p>
+                                <h3>Funil comercial</h3>
+                                <p>Distribuição dos leads por status.</p>
                             </div>
 
-                            <span class="ai-indicator">IA</span>
+                            <span class="ai-indicator">CRM</span>
                         </div>
 
-                        <div class="intelligence-content">
-                            <div class="intelligence-icon">✧</div>
-                            <strong>Seu centro de inteligência</strong>
-                            <p>As análises de empresas, oportunidades e presença digital serão exibidas aqui.</p>
+                        <div
+                            class="dashboard-funnel"
+                            id="dashboard-funnel"
+                        >
+                            <div class="empty-state">
+                                <span class="empty-icon">◈</span>
+                                <strong>Dados insuficientes</strong>
+                                <p>O funil será apresentado quando houver leads cadastrados.</p>
+                            </div>
                         </div>
-
                     </article>
 
                 </section>
 
-                <!-- LEADS RECENTES -->
+                <!-- EMPRESAS RECENTES -->
                 <section class="panel leads-panel">
-
                     <div class="panel-header">
                         <div>
                             <h3>Empresas recentes</h3>
                             <p>Últimas empresas adicionadas à sua base.</p>
                         </div>
 
-                        <button type="button" class="secondary-button" data-section="leads">
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-section="leads"
+                        >
                             Ver todos
                         </button>
                     </div>
 
                     <div class="table-container">
-
                         <table>
                             <thead>
                                 <tr>
@@ -248,20 +253,19 @@
                                     <th>LOCALIZAÇÃO</th>
                                     <th>CONTATO</th>
                                     <th>STATUS</th>
+                                    <th>AÇÕES</th>
                                 </tr>
                             </thead>
 
                             <tbody id="recent-companies">
                                 <tr>
-                                    <td colspan="5" class="table-empty">
+                                    <td colspan="6" class="table-empty">
                                         Nenhuma empresa cadastrada ainda.
                                     </td>
                                 </tr>
                             </tbody>
                         </table>
-
                     </div>
-
                 </section>
 
                 <!-- CAPTAÇÃO -->
@@ -276,7 +280,6 @@
                     </div>
 
                     <article class="panel">
-
                         <div class="panel-header">
                             <div>
                                 <h3>Parâmetros de captação</h3>
@@ -285,27 +288,47 @@
                         </div>
 
                         <form id="capture-form">
-
                             <div class="form-grid">
 
                                 <label class="form-field">
                                     <span>Cidade</span>
-                                    <input type="text" name="cidade" placeholder="Ex.: Campinas" required>
+                                    <input
+                                        type="text"
+                                        name="cidade"
+                                        placeholder="Ex.: Campinas"
+                                        required
+                                    >
                                 </label>
 
                                 <label class="form-field">
                                     <span>Estado</span>
-                                    <input type="text" name="estado" placeholder="Ex.: SP" maxlength="2" required>
+                                    <input
+                                        type="text"
+                                        name="estado"
+                                        placeholder="Ex.: SP"
+                                        maxlength="2"
+                                        required
+                                    >
                                 </label>
 
                                 <label class="form-field">
                                     <span>Segmento</span>
-                                    <input type="text" name="segmento" placeholder="Ex.: Tecnologia">
+                                    <input
+                                        type="text"
+                                        name="segmento"
+                                        placeholder="Ex.: Tecnologia"
+                                    >
                                 </label>
 
                                 <label class="form-field">
                                     <span>Quantidade desejada</span>
-                                    <input type="number" name="limite" min="1" max="500" value="50">
+                                    <input
+                                        type="number"
+                                        name="limite"
+                                        min="1"
+                                        max="500"
+                                        value="50"
+                                    >
                                 </label>
 
                             </div>
@@ -313,11 +336,8 @@
                             <button type="submit" class="primary-button">
                                 Iniciar captação
                             </button>
-
                         </form>
-
                     </article>
-
                 </section>
 
                 <!-- LEADS -->
@@ -339,9 +359,69 @@
                                 <p>Empresas cadastradas no Closer CRM.</p>
                             </div>
 
-                            <input type="search" id="lead-search" placeholder="Buscar empresa...">
+                            <input
+                                type="search"
+                                id="lead-search"
+                                placeholder="Buscar empresa..."
+                            >
                         </div>
 
+                        <!-- FILTROS -->
+                        <div class="lead-filters">
+
+                            <label class="form-field">
+                                <span>Status</span>
+                                <select id="filter-status">
+                                    <option value="">Todos os status</option>
+                                    <option value="Novo">Novo</option>
+                                    <option value="Em contato">Em contato</option>
+                                    <option value="Interessado">Interessado</option>
+                                    <option value="Negociação">Negociação</option>
+                                    <option value="Convertido">Convertido</option>
+                                    <option value="Perdido">Perdido</option>
+                                </select>
+                            </label>
+
+                            <label class="form-field">
+                                <span>Segmento</span>
+                                <select id="filter-segmento">
+                                    <option value="">Todos os segmentos</option>
+                                </select>
+                            </label>
+
+                            <label class="form-field">
+                                <span>Cidade</span>
+                                <select id="filter-cidade">
+                                    <option value="">Todas as cidades</option>
+                                </select>
+                            </label>
+
+                            <label class="form-field">
+                                <span>Estado</span>
+                                <select id="filter-estado">
+                                    <option value="">Todos os estados</option>
+                                </select>
+                            </label>
+
+                            <button
+                                type="button"
+                                class="secondary-button"
+                                id="clear-lead-filters"
+                            >
+                                Limpar filtros
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="lead-results-count"
+                            class="lead-results-count"
+                            aria-live="polite"
+                        >
+                            Exibindo todos os leads.
+                        </div>
+
+                        <!-- TABELA -->
                         <div class="table-container">
                             <table>
                                 <thead>
@@ -351,13 +431,14 @@
                                         <th>SEGMENTO</th>
                                         <th>CIDADE</th>
                                         <th>TELEFONE</th>
+                                        <th>STATUS</th>
                                         <th>AÇÕES</th>
                                     </tr>
                                 </thead>
 
                                 <tbody id="companies-table">
                                     <tr>
-                                        <td colspan="6" class="table-empty">
+                                        <td colspan="7" class="table-empty">
                                             Sua base de empresas aparecerá aqui.
                                         </td>
                                     </tr>
@@ -366,7 +447,6 @@
                         </div>
 
                     </article>
-
                 </section>
 
                 <!-- INTELIGÊNCIA COMERCIAL -->
@@ -402,6 +482,71 @@
 
                     </div>
 
+                    <!-- GERADOR DE MENSAGENS -->
+                    <article class="panel message-generator-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Gerador de mensagens comerciais</h3>
+                                <p>Crie uma abordagem personalizada para um lead da sua base.</p>
+                            </div>
+
+                            <span class="ai-indicator">GEMINI IA</span>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <label class="form-field">
+                                <span>Empresa</span>
+                                <select id="message-company" required>
+                                    <option value="">Selecione uma empresa</option>
+                                </select>
+                            </label>
+
+                            <label class="form-field">
+                                <span>Estilo da abordagem</span>
+                                <select id="message-style">
+                                    <option value="consultiva">Consultiva</option>
+                                    <option value="direta">Direta</option>
+                                    <option value="relacionamento">Relacionamento</option>
+                                </select>
+                            </label>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="primary-button"
+                            id="generate-message-button"
+                        >
+                            ✧ Gerar mensagem
+                        </button>
+
+                        <div
+                            id="message-feedback"
+                            role="status"
+                            aria-live="polite"
+                        ></div>
+
+                        <label class="form-field">
+                            <span>Mensagem gerada</span>
+                            <textarea
+                                id="generated-message"
+                                rows="6"
+                                placeholder="A mensagem gerada pela IA aparecerá aqui..."
+                                readonly
+                            ></textarea>
+                        </label>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="copy-message-button"
+                        >
+                            Copiar mensagem
+                        </button>
+
+                    </article>
                 </section>
 
                 <!-- RELATÓRIOS -->
@@ -430,52 +575,232 @@
 
                     <div class="page-heading">
                         <div>
-                            <span class="welcome-label">PERSONALIZAÇÃO</span>
+                            <span class="welcome-label">SISTEMA</span>
                             <h2>Configurações</h2>
-                            <p>Gerencie as preferências do Closer CRM.</p>
+                            <p>Configurações gerais do Closer CRM.</p>
                         </div>
                     </div>
 
-                    <article class="panel settings-panel">
-
-                        <div class="setting-item">
+                    <article class="panel">
+                        <div class="panel-header">
                             <div>
-                                <strong>Aparência</strong>
-                                <p>Alterne entre o tema claro e o escuro.</p>
-                            </div>
-
-                            <button
-                                type="button"
-                                class="secondary-button"
-                                id="settings-theme-toggle"
-                                onclick="alternarTema()"
-                            >
-                                Alternar tema
-                            </button>
-                        </div>
-
-                        <div class="setting-item">
-                            <div>
-                                <strong>Versão do sistema</strong>
-                                <p>Closer CRM v1.0</p>
+                                <h3>Preferências do sistema</h3>
+                                <p>Personalize a experiência de utilização.</p>
                             </div>
                         </div>
 
+                        <p>
+                            Utilize o botão de tema no topo da página para alternar
+                            entre os modos claro e escuro.
+                        </p>
                     </article>
 
                 </section>
 
-                <footer class="page-footer">
-                    <span>Closer CRM</span>
-                    <span>Inteligência comercial e gestão de oportunidades.</span>
-                </footer>
-
             </main>
-
         </div>
-
     </div>
 
+    <!-- MODAL DE EDIÇÃO DE LEAD -->
+    <div id="lead-edit-modal" class="lead-modal" aria-hidden="true">
+        <div
+            class="lead-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lead-modal-title"
+        >
+
+            <div class="lead-modal-header">
+                <div>
+                    <h3 id="lead-modal-title">Editar lead</h3>
+                    <p>Atualize as informações da empresa.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-lead-modal"
+                    class="lead-modal-close"
+                    aria-label="Fechar"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <form id="lead-edit-form">
+
+                <div class="form-grid">
+
+                    <div class="form-field">
+                        <label for="edit-lead-nome">Nome da empresa *</label>
+                        <input type="text" id="edit-lead-nome" name="nome" required minlength="2" maxlength="200">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-cnpj">CNPJ</label>
+                        <input type="text" id="edit-lead-cnpj" name="cnpj" maxlength="18">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-segmento">Segmento</label>
+                        <input type="text" id="edit-lead-segmento" name="segmento" maxlength="100">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-cidade">Cidade *</label>
+                        <input type="text" id="edit-lead-cidade" name="cidade" required minlength="2" maxlength="100">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-estado">Estado (UF) *</label>
+                        <input type="text" id="edit-lead-estado" name="estado" required minlength="2" maxlength="2">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-telefone">Telefone</label>
+                        <input type="text" id="edit-lead-telefone" name="telefone" maxlength="20">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-whatsapp">WhatsApp</label>
+                        <input type="text" id="edit-lead-whatsapp" name="whatsapp" maxlength="20">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-site">Site</label>
+                        <input type="text" id="edit-lead-site" name="site" maxlength="255">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-endereco">Endereço</label>
+                        <input type="text" id="edit-lead-endereco" name="endereco" maxlength="255">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="edit-lead-origem">Origem da captação</label>
+                        <input type="text" id="edit-lead-origem" name="origem_captacao" maxlength="100">
+                    </div>
+
+                </div>
+
+                <div
+                    id="lead-modal-feedback"
+                    class="lead-modal-feedback"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+                <div class="lead-modal-actions">
+                    <button type="button" id="cancel-lead-edit" class="btn-secondary">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Salvar alterações
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- MODAL DE DETALHES DO LEAD -->
+    <div id="lead-details-modal" class="lead-modal" aria-hidden="true">
+        <div
+            class="lead-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lead-details-title"
+        >
+
+            <div class="lead-modal-header">
+                <div>
+                    <h3 id="lead-details-title">Detalhes do Lead</h3>
+                    <p>Informações completas da empresa cadastrada.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-lead-details"
+                    class="lead-modal-close"
+                    aria-label="Fechar"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <div class="lead-details-content">
+
+                <div class="lead-detail-item">
+                    <span>Empresa</span>
+                    <strong id="detail-lead-nome">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>CNPJ</span>
+                    <strong id="detail-lead-cnpj">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>Segmento</span>
+                    <strong id="detail-lead-segmento">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>Cidade</span>
+                    <strong id="detail-lead-cidade">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>Estado</span>
+                    <strong id="detail-lead-estado">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>Telefone</span>
+                    <strong id="detail-lead-telefone">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>WhatsApp</span>
+                    <strong id="detail-lead-whatsapp">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>Site</span>
+                    <strong id="detail-lead-site">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>Endereço</span>
+                    <strong id="detail-lead-endereco">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>Origem da captação</span>
+                    <strong id="detail-lead-origem">—</strong>
+                </div>
+
+                <div class="lead-detail-item">
+                    <span>Status comercial</span>
+                    <strong id="detail-lead-status">—</strong>
+                </div>
+
+            </div>
+
+            <div class="lead-modal-actions">
+                <button
+                    type="button"
+                    id="close-lead-details-footer"
+                    class="btn-secondary"
+                >
+                    Fechar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
     <script src="js/app.js"></script>
 
 </body>
