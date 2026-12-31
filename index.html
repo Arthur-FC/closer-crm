@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101014">
+    <meta name="description" content="Closer CRM — Plataforma de inteligência comercial e gestão de leads.">
+
+    <title>Closer CRM | Inteligência Comercial</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">C</div>
+                <div>
+                    <h1>Closer</h1>
+                    <span>INTELIGÊNCIA COMERCIAL</span>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+
+                <span class="sidebar-title">MENU PRINCIPAL</span>
+
+                <nav class="sidebar-nav">
+                    <a href="#visao-geral" class="nav-item active">
+                        <span class="nav-icon">▦</span>
+                        Visão geral
+                    </a>
+
+                    <a href="#captacao" class="nav-item">
+                        <span class="nav-icon">⌕</span>
+                        Captação de empresas
+                    </a>
+
+                    <a href="#leads" class="nav-item">
+                        <span class="nav-icon">♙</span>
+                        Leads
+                    </a>
+
+                    <a href="#inteligencia" class="nav-item">
+                        <span class="nav-icon">◈</span>
+                        Inteligência comercial
+                    </a>
+
+                    <a href="#relatorios" class="nav-item">
+                        <span class="nav-icon">▤</span>
+                        Relatórios
+                    </a>
+                </nav>
+
+                <div class="sidebar-section">
+                    <span class="sidebar-title">SISTEMA</span>
+
+                    <a href="#configuracoes" class="nav-item">
+                        <span class="nav-icon">⚙</span>
+                        Configurações
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-status"></div>
+                <span>Closer CRM v1.0</span>
+            </div>
+
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="main-wrapper">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <span class="breadcrumb">Workspace /</span>
+                    <strong id="current-page">Visão geral</strong>
+                </div>
+
+                <div class="topbar-right">
+
+                    <label class="search-box">
+                        <span>⌕</span>
+                        <input type="search" placeholder="Pesquisar no Closer...">
+                    </label>
+
+                    <button
+                        type="button"
+                        id="theme-toggle"
+                        onclick="alternarTema()"
+                        aria-label="Alternar tema"
+                        title="Alternar tema"
+                    >
+                        ◐
+                    </button>
+
+                    <button
+                        type="button"
+                        class="notification-button"
+                        aria-label="Notificações"
+                    >
+                        ♧
+                    </button>
+
+                    <div class="profile">
+                        <div class="profile-avatar">A</div>
+                        <div class="profile-info">
+                            <strong>Administrador</strong>
+                            <span>Workspace principal</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD -->
+            <main class="dashboard" id="visao-geral">
+
+                <section class="page-heading">
+                    <div>
+                        <span class="welcome-label">PAINEL DE CONTROLE</span>
+                        <h2>Visão geral</h2>
+                        <p>Acompanhe sua operação e descubra novas oportunidades comerciais.</p>
+                    </div>
+
+                    <button type="button" class="primary-button" data-section="captacao">
+                        + Nova captação
+                    </button>
+                </section>
+
+                <!-- INDICADORES -->
+                <section class="metrics-grid">
+
+                    <article class="metric-card">
+                        <div class="metric-header">
+                            <span>Empresas captadas</span>
+                            <span class="metric-icon">▦</span>
+                        </div>
+                        <strong class="metric-value" id="total-empresas">0</strong>
+                        <span class="metric-description">Empresas cadastradas</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-header">
+                            <span>Leads ativos</span>
+                            <span class="metric-icon">♙</span>
+                        </div>
+                        <strong class="metric-value" id="total-leads">0</strong>
+                        <span class="metric-description">Em acompanhamento</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-header">
+                            <span>Oportunidades</span>
+                            <span class="metric-icon">◈</span>
+                        </div>
+                        <strong class="metric-value" id="total-oportunidades">0</strong>
+                        <span class="metric-description">Oportunidades identificadas</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <div class="metric-header">
+                            <span>Convertidos</span>
+                            <span class="metric-icon">✓</span>
+                        </div>
+                        <strong class="metric-value" id="total-convertidos">0</strong>
+                        <span class="metric-description">Clientes conquistados</span>
+                    </article>
+
+                </section>
+
+                <!-- ÁREA CENTRAL -->
+                <section class="dashboard-grid">
+
+                    <article class="panel activity-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Atividade comercial</h3>
+                                <p>Acompanhe as movimentações recentes.</p>
+                            </div>
+
+                            <button type="button" class="secondary-button" data-section="relatorios">
+                                Ver relatórios
+                            </button>
+                        </div>
+
+                        <div class="empty-state">
+                            <span class="empty-icon">◷</span>
+                            <strong>Nenhuma atividade registrada</strong>
+                            <p>As movimentações comerciais aparecerão aqui.</p>
+                        </div>
+
+                    </article>
+
+                    <article class="panel intelligence-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Inteligência comercial</h3>
+                                <p>Análises da sua operação.</p>
+                            </div>
+
+                            <span class="ai-indicator">IA</span>
+                        </div>
+
+                        <div class="intelligence-content">
+                            <div class="intelligence-icon">✧</div>
+                            <strong>Seu centro de inteligência</strong>
+                            <p>As análises de empresas, oportunidades e presença digital serão exibidas aqui.</p>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- LEADS RECENTES -->
+                <section class="panel leads-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Empresas recentes</h3>
+                            <p>Últimas empresas adicionadas à sua base.</p>
+                        </div>
+
+                        <button type="button" class="secondary-button" data-section="leads">
+                            Ver todos
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>EMPRESA</th>
+                                    <th>SEGMENTO</th>
+                                    <th>LOCALIZAÇÃO</th>
+                                    <th>CONTATO</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recent-companies">
+                                <tr>
+                                    <td colspan="5" class="table-empty">
+                                        Nenhuma empresa cadastrada ainda.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+                <!-- CAPTAÇÃO -->
+                <section class="module-section" id="captacao">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="welcome-label">PROSPECÇÃO</span>
+                            <h2>Captação de empresas</h2>
+                            <p>Encontre empresas e amplie sua base comercial.</p>
+                        </div>
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Parâmetros de captação</h3>
+                                <p>Defina os critérios para encontrar empresas.</p>
+                            </div>
+                        </div>
+
+                        <form id="capture-form">
+
+                            <div class="form-grid">
+
+                                <label class="form-field">
+                                    <span>Cidade</span>
+                                    <input type="text" name="cidade" placeholder="Ex.: Campinas" required>
+                                </label>
+
+                                <label class="form-field">
+                                    <span>Estado</span>
+                                    <input type="text" name="estado" placeholder="Ex.: SP" maxlength="2" required>
+                                </label>
+
+                                <label class="form-field">
+                                    <span>Segmento</span>
+                                    <input type="text" name="segmento" placeholder="Ex.: Tecnologia">
+                                </label>
+
+                                <label class="form-field">
+                                    <span>Quantidade desejada</span>
+                                    <input type="number" name="limite" min="1" max="500" value="50">
+                                </label>
+
+                            </div>
+
+                            <button type="submit" class="primary-button">
+                                Iniciar captação
+                            </button>
+
+                        </form>
+
+                    </article>
+
+                </section>
+
+                <!-- LEADS -->
+                <section class="module-section" id="leads">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="welcome-label">GESTÃO COMERCIAL</span>
+                            <h2>Leads</h2>
+                            <p>Gerencie empresas e acompanhe seu relacionamento comercial.</p>
+                        </div>
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Base de empresas</h3>
+                                <p>Empresas cadastradas no Closer CRM.</p>
+                            </div>
+
+                            <input type="search" id="lead-search" placeholder="Buscar empresa...">
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>EMPRESA</th>
+                                        <th>CNPJ</th>
+                                        <th>SEGMENTO</th>
+                                        <th>CIDADE</th>
+                                        <th>TELEFONE</th>
+                                        <th>AÇÕES</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="companies-table">
+                                    <tr>
+                                        <td colspan="6" class="table-empty">
+                                            Sua base de empresas aparecerá aqui.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- INTELIGÊNCIA COMERCIAL -->
+                <section class="module-section" id="inteligencia">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="welcome-label">ANÁLISE ESTRATÉGICA</span>
+                            <h2>Inteligência comercial</h2>
+                            <p>Identifique oportunidades e avalie o potencial de cada empresa.</p>
+                        </div>
+                    </div>
+
+                    <div class="intelligence-grid">
+
+                        <article class="panel">
+                            <div class="intelligence-icon">⌕</div>
+                            <h3>Presença digital</h3>
+                            <p>Análise de sites, redes sociais e canais digitais.</p>
+                        </article>
+
+                        <article class="panel">
+                            <div class="intelligence-icon">◈</div>
+                            <h3>Oportunidades</h3>
+                            <p>Identificação de possíveis necessidades comerciais.</p>
+                        </article>
+
+                        <article class="panel">
+                            <div class="intelligence-icon">✧</div>
+                            <h3>Mensagens personalizadas</h3>
+                            <p>Preparação de abordagens comerciais com inteligência artificial.</p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- RELATÓRIOS -->
+                <section class="module-section" id="relatorios">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="welcome-label">DESEMPENHO</span>
+                            <h2>Relatórios</h2>
+                            <p>Visualize os resultados da sua operação comercial.</p>
+                        </div>
+                    </div>
+
+                    <article class="panel">
+                        <div class="empty-state">
+                            <span class="empty-icon">▤</span>
+                            <strong>Relatórios ainda não disponíveis</strong>
+                            <p>Os indicadores serão apresentados conforme sua base comercial crescer.</p>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- CONFIGURAÇÕES -->
+                <section class="module-section" id="configuracoes">
+
+                    <div class="page-heading">
+                        <div>
+                            <span class="welcome-label">PERSONALIZAÇÃO</span>
+                            <h2>Configurações</h2>
+                            <p>Gerencie as preferências do Closer CRM.</p>
+                        </div>
+                    </div>
+
+                    <article class="panel settings-panel">
+
+                        <div class="setting-item">
+                            <div>
+                                <strong>Aparência</strong>
+                                <p>Alterne entre o tema claro e o escuro.</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="secondary-button"
+                                id="settings-theme-toggle"
+                                onclick="alternarTema()"
+                            >
+                                Alternar tema
+                            </button>
+                        </div>
+
+                        <div class="setting-item">
+                            <div>
+                                <strong>Versão do sistema</strong>
+                                <p>Closer CRM v1.0</p>
+                            </div>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <footer class="page-footer">
+                    <span>Closer CRM</span>
+                    <span>Inteligência comercial e gestão de oportunidades.</span>
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
